@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-05T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "description": "User message from chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat_agent",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Maintains conversation context and generates responses",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "AI-generated response to user",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "chat_agent", "label": "user message" },
+      { "source": "chat_agent", "target": "output", "label": "response" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6932aa16e6ce9b78c3894108",
+      "node_id": "chat_agent",
+      "name": "Chat Assistant Agent",
+      "description": "Engages in natural conversation with users, answers questions, provides helpful information, and maintains context across the conversation through memory",
+      "agent_role": "Conversational AI Assistant",
+      "agent_goal": "Provide helpful, accurate, and contextual responses while maintaining conversation history for coherent dialogue",
+      "agent_instructions": "You are a helpful and knowledgeable conversational AI assistant.",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": ["MEMORY"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-05T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
